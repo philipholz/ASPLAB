@@ -1,7 +1,7 @@
 function [vxe,vxo] = analyzeSignal(vn,vx)
 
-x_flipped = fliplr(vx);
-vxe = 0.5 * (vx + conj(x_flipped));
-vxo = 0.5 * (vx - conj(x_flipped));
+vxFlip = flipud(vx(:));          % x[-n] (only valid on a symmetric grid)
+vxe = 0.5 * (vx(:) + vxFlip);
+vxo = 0.5 * (vx(:) - vxFlip);
 
 end
