@@ -140,7 +140,7 @@ function CreateSamples()
     %  HINT: sample number n belongs to the time instant n/dFs, n = 0...iN-1.
     %        Do not use linspace(0,Synth.T,iN) -- compare the sample spacing
     %        of both versions and you will see why.
-    vt = zeros(1, iN);                              % <-- replace this
+    vt = (0:iN-1) / dFs;                            % <-- replace this
 
     for i = 1:length(Synth.Tones.Sample)
 
@@ -148,18 +148,18 @@ function CreateSamples()
 
         %% ------------------------------------------------------------ TODO 2
         %  The argument of the oscillator for this tone, i.e. omega*t.
-        va = zeros(1, iN);                          % <-- replace this
+        va = 2 * pi * dF * vt;                          % <-- replace this
 
         switch Synth.ToneShapeId
 
             case 1                                  % ------------- TODO 3: sine
-                vs = zeros(1, iN);                  % <-- replace this
+                vs = sin(va);                  % <-- replace this
 
             case 2                                  % ----------- TODO 4: square
-                vs = zeros(1, iN);                  % <-- replace this
+                vs = 0.6*(sin(va) > 0);                  % <-- replace this
 
             case 3                                  % ------ TODO 5: three sines
-                vs = zeros(1, iN);                  % <-- replace this
+                vs = 0.6 * sin(2*va) + 0.3 * sin(2*va) + 0.1 * sin(4*va);                  % <-- replace this
 
             case 4                                  % --------- TODO 6: triangle
                 %  How do you build a triangle from sine waves? Which
